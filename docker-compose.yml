@@ -10,7 +10,8 @@ services:
     ports:
       - "8080:8080"
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
       - PYTHONUNBUFFERED=1
       - ENGINE=${ENGINE:-mysql.connector.django}
@@ -18,7 +19,7 @@ services:
       - USER=${USER:-app_user}
       - PASSWORD=${PASSWORD:-1234}
       - HOST=${HOST:-mysql}
-      - PORT=${PORT:-3306}
+      - PORT=3306
     networks:
       - todoapp-net
     depends_on:
@@ -33,9 +34,10 @@ services:
       dockerfile: Dockerfile.mysql
     container_name: my-sql
     env_file:
-      - .env
+      - path: .env
+        required: false
     ports:
-      - "${PORT:-3306}:3306"
+      - "${MYSQL_HOST_PORT:-3306}:3306"
     volumes:
       - todoapp-db-data:/var/lib/mysql
     environment:
@@ -53,3 +55,4 @@ services:
 
 volumes:
   todoapp-db-data:
+  
