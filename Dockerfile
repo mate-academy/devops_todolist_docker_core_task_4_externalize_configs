@@ -15,6 +15,10 @@ ENV PYTHONUNBUFFERED=1
 
 COPY --from=builder /app .
 
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends gcc default-libmysqlclient-dev pkg-config && \
+    rm -rf /var/lib/apt/lists/*
+
 RUN pip install --upgrade pip && \
     pip install -r requirements.txt
 
