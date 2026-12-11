@@ -33,10 +33,10 @@ services:
     volumes:
       - todoapp-db-data:/var/lib/mysql
     environment:
-      - MYSQL_ROOT_PASSWORD=1234
-      - MYSQL_DATABASE=app_db
-      - MYSQL_USER=app_user
-      - MYSQL_PASSWORD=1234
+      - MYSQL_ROOT_PASSWORD=${ROOT_PASSWORD:-1234}
+      - MYSQL_DATABASE=${NAME:-app_db}
+      - MYSQL_USER=${USER:-app_user}
+      - MYSQL_PASSWORD=${PASSWORD:-1234}
     networks:
       - todoapp-net
 volumes:
