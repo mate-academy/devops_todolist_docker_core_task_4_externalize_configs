@@ -14,14 +14,15 @@ services:
       - PYTHONUNBUFFERED=1
       - ENGINE=${ENGINE:-mysql.connector.django}
       - NAME=${NAME:-app_db}
-      - USER=${DB_USER:-app_user}
+      - USER=${USER:-app_user}
       - PASSWORD=${PASSWORD:-1234}
       - HOST=${HOST:-mysql}
       - PORT=${PORT:-3306}
     networks:
       - todoapp-net
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     restart: unless-stopped
   mysql:
     image: mysql-local:1.0.0
@@ -36,8 +37,14 @@ services:
     environment:
       - MYSQL_ROOT_PASSWORD=1234
       - MYSQL_DATABASE=${NAME:-app_db}
-      - MYSQL_USER=${DB_USER:-app_user}
+      - MYSQL_USER=${USER:-app_user}
       - MYSQL_PASSWORD=${PASSWORD:-1234}
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
     networks:
       - todoapp-net
 volumes:
